@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#151712">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Forma">
+  <meta name="description" content="Schede e allenamenti personalizzati per la palestra.">
+  <title>FORMA â€” Allenamenti</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Forma home"><span>F</span><strong>FORMA</strong></a>
+      <nav aria-label="Navigazione principale">
+        <button class="nav-item active" data-view="home" aria-label="Oggi"><i data-icon="home"></i><span>Oggi</span></button>
+        <button class="nav-item" data-view="workouts" aria-label="Allenamenti"><i data-icon="dumbbell"></i><span>Allenamenti</span></button>
+        <button class="nav-item" data-view="progress" aria-label="Progressi"><i data-icon="chart"></i><span>Progressi</span></button>
+        <button class="nav-item" data-view="profile" aria-label="Profilo"><i data-icon="user"></i><span>Profilo</span></button>
+      </nav>
+      <div class="side-footer">
+        <div class="avatar">MV</div>
+        <div><strong>Mauro</strong><small>Livello 8</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel"></p><h1>Pronto a spingere?</h1></div>
+        <button class="icon-btn" aria-label="Notifiche"><i data-icon="bell"></i><span class="notification-dot"></span></button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="pill">ALLENAMENTO DI OGGI</span>
+          <h2>Upper Body<br><em>Strength</em></h2>
+          <p>Petto, schiena e spalle</p>
+          <div class="hero-stats"><span><i data-icon="clock"></i> 55 min</span><span><i data-icon="bolt"></i> 6 esercizi</span></div>
+          <div class="hero-actions"><button class="primary" id="startWorkout"><span>Inizia allenamento</span><i data-icon="arrow"></i></button><button class="ghost-light" id="createPlan">Crea la tua scheda</button></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="plate plate-a"><b>20</b><small>KG</small></div>
+          <div class="plate plate-b"><b>10</b><small>KG</small></div>
+          <div class="barbell"><span></span></div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel week-panel">
+          <div class="section-head"><div><p class="eyebrow">QUESTA SETTIMANA</p><h3>La tua costanza</h3></div><strong class="streak"><i data-icon="flame"></i> 4 giorni</strong></div>
+          <div class="week" id="weekDays"></div>
+        </div>
+
+        <div class="panel stats-panel">
+          <div class="section-head"><div><p class="eyebrow">PANORAMICA</p><h3>I tuoi numeri</h3></div><button class="link-btn" data-view-link="progress">Dettagli <i data-icon="chevron"></i></button></div>
+          <div class="stat-cards">
+            <article><i data-icon="dumbbell"></i><div><strong id="workoutCount">12</strong><span>Allenamenti</span></div><small class="up">+3</small></article>
+            <article><i data-icon="clock"></i><div><strong id="totalTime">9.4<sup>h</sup></strong><span>Tempo totale</span></div><small class="up">+18%</small></article>
+            <article><i data-icon="trophy"></i><div><strong>7</strong><span>Record personali</span></div><small>Questo mese</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel recent-panel">
+        <div class="section-head"><div><p class="eyebrow">CRONOLOGIA</p><h3>Ultimi allenamenti</h3></div><button class="link-btn" data-view-link="workouts">Vedi tutti <i data-icon="chevron"></i></button></div>
+        <div class="workout-list" id="workoutHistory"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="workout-overlay" id="workoutOverlay" aria-hidden="true">
+    <div class="workout-modal">
+      <header>
+        <div><p class="eyebrow">ALLENAMENTO IN CORSO</p><h2>Upper Body Strength</h2></div>
+        <button class="icon-btn" id="closeWorkout" aria-label="Chiudi"><i data-icon="close"></i></button>
+      </header>
+      <div class="session-progress"><span id="sessionProgress"></span></div>
+      <div class="exercise-meta"><span id="exercisePosition">ESERCIZIO 1 DI 6</span><span id="sessionTimer">00:00</span></div>
+      <div class="active-exercise">
+        <div class="exercise-number" id="exerciseNumber">01</div>
+        <div><p class="muscle" id="exerciseMuscle">PETTO</p><h3 id="exerciseName">Panca piana bilanciere</h3><p id="exerciseGoal">4 serie Ã— 8 ripetizioni</p></div>
+      </div>
+      <div class="sets-table">
+        <div class="set-row labels"><span>SERIE</span><span>KG</span><span>REPS</span><span></span></div>
+        <div id="setsContainer"></div>
+      </div>
+      <div class="rest-box" id="restBox"><div><i data-icon="clock"></i><span>Recupero</span></div><strong id="restTimer">01:30</strong><button id="skipRest">Salta</button></div>
+      <footer><button class="secondary" id="previousExercise"><i data-icon="back"></i> Indietro</button><button class="primary" id="nextExercise"><span>Prossimo esercizio</span><i data-icon="arrow"></i></button></footer>
+    </div>
+  </div>
+
+  <div class="builder-overlay" id="builderOverlay" aria-hidden="true">
+    <div class="builder-modal">
+      <header class="builder-header"><div><p class="eyebrow">LIBRERIA ESERCIZI</p><h2>Crea la tua scheda</h2><p>Scegli gli esercizi e costruisci il tuo allenamento.</p></div><button class="icon-btn" id="closeBuilder" aria-label="Chiudi"><i data-icon="close"></i></button></header>
+      <div class="builder-layout">
+        <section class="exercise-library"><div class="search-wrap"><i data-icon="search"></i><input id="exerciseSearch" type="search" placeholder="Cerca un esercizio..."></div><div class="filters" id="muscleFilters"></div><div class="exercise-catalog" id="exerciseCatalog"></div></section>
+        <aside class="plan-draft"><div class="draft-head"><div><p class="eyebrow">LA TUA SCHEDA</p><h3>Nuova scheda</h3></div><span id="selectedCount">0 esercizi</span></div><div class="empty-draft" id="emptyDraft"><i data-icon="dumbbell"></i><strong>La scheda Ã¨ vuota</strong><p>Aggiungi gli esercizi dalla libreria.</p></div><div class="selected-exercises" id="selectedExercises"></div><div class="draft-summary"><span>Durata stimata</span><strong id="estimatedTime">0 min</strong></div><button class="primary save-plan" id="savePlan" disabled><span>Salva scheda</span><i data-icon="arrow"></i></button></aside>
+      </div>
+    </div>
+  </div>
+  <div class="name-overlay" id="nameOverlay" aria-hidden="true"><form class="name-dialog" id="nameForm"><span class="dialog-icon"><i data-icon="edit"></i></span><h3>Dai un nome alla scheda</h3><p>Potrai modificarla anche in seguito.</p><input id="planName" maxlength="35" placeholder="Es. Push day" required><div><button type="button" class="secondary" id="cancelName">Annulla</button><button class="primary" type="submit">Crea scheda</button></div></form></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')</script>
+</body>
+</html>
+
